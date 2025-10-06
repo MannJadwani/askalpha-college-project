@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { notifyError } from "../utils/notify";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ const Login = () => {
           getUserData();
           navigate("/");
         } else {
-          toast.error(data.message);
+          notifyError(data.message);
         }
       } else {
         const { data } = await axios.post(backendUrl + "/api/auth/login", {
@@ -46,11 +47,11 @@ const Login = () => {
           getUserData();
           navigate("/");
         } else {
-          toast.error(data.message);
+          notifyError(data.message);
         }
       }
     } catch (error) {
-      toast.error(error.message);
+      notifyError(error.message, error);
     }
   };
 

@@ -1,6 +1,7 @@
 import axios from "axios";
 import { createContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { notifyError } from "../utils/notify";
 
 export const AppContext = createContext();
 
@@ -19,7 +20,7 @@ export const AppContextProvider = (props) => {
         getUserData();
       }
     } catch (error) {
-      toast.error(error.message);
+      notifyError(error.message, error);
     }
   };
 
@@ -28,7 +29,7 @@ export const AppContextProvider = (props) => {
       const { data } = await axios.get(backendUrl + "/api/user/data");
       data.success ? setUserData(data.userData) : toast.error(data.message);
     } catch (error) {
-      toast.error(error.message);
+      notifyError(error.message, error);
     }
   };
 

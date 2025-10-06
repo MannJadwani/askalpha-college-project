@@ -3,6 +3,7 @@ import { assets } from "../assets/assets";
 import axios from "axios";
 import { AppContext } from "../context/AppContext";
 import { toast } from "react-toastify";
+import { notifyError, notifySuccess } from "../utils/notify";
 import { useNavigate } from "react-router-dom";
 
 const EmailVerify = () => {
@@ -49,14 +50,14 @@ const EmailVerify = () => {
       );
 
       if (data.success) {
-        toast.success(data.message);
+        notifySuccess(data.message);
         getUserData();
         navigate("/");
       } else {
-        toast.error(data.message);
+        notifyError(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      notifyError(error.message, error);
     }
   };
 

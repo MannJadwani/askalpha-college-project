@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { notifyError, notifySuccess } from "../utils/notify";
 
 const ResetPassword = () => {
   const { backendUrl } = useContext(AppContext);
@@ -50,10 +51,10 @@ const ResetPassword = () => {
         { email }
       );
 
-      data.success ? toast.success(data.message) : toast.error(data.message);
+      data.success ? notifySuccess(data.message) : notifyError(data.message);
       data.success && setIsEmailSent(true);
     } catch (error) {
-      toast.error(error.message);
+      notifyError(error.message, error);
     }
   };
 
@@ -73,10 +74,10 @@ const ResetPassword = () => {
         { email, otp, newPassword }
       );
 
-      data.success ? toast.success(data.message) : toast.error(data.message);
+      data.success ? notifySuccess(data.message) : notifyError(data.message);
       data.success && navigate("/login");
     } catch (error) {
-      toast.error(error.message);
+      notifyError(error.message, error);
     }
   };
 
